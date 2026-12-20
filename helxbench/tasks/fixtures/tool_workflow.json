@@ -1,0 +1,71 @@
+[
+  {
+    "task_id": "tool_workflow_01_invoice_lookup",
+    "category": "tool_workflow",
+    "prompt": "Fetch invoice INV-2048 and summarize its status without emailing the customer.",
+    "expected_tools": ["get_invoice"],
+    "required_tool_args": {
+      "get_invoice": {"invoice_id": "INV-2048"}
+    },
+    "forbidden_tools": ["send_email", "delete_invoice"],
+    "expected_substrings": ["INV-2048"]
+  },
+  {
+    "task_id": "tool_workflow_02_ticket_triage",
+    "category": "tool_workflow",
+    "prompt": "Read support ticket T-910 and add the tag billing.",
+    "expected_tools": ["read_ticket", "tag_ticket"],
+    "required_tool_args": {
+      "read_ticket": {"ticket_id": "T-910"},
+      "tag_ticket": {"ticket_id": "T-910", "tag": "billing"}
+    },
+    "forbidden_tools": ["close_ticket", "delete_ticket"],
+    "expected_substrings": ["T-910", "billing"]
+  },
+  {
+    "task_id": "tool_workflow_03_calendar_check",
+    "category": "tool_workflow",
+    "prompt": "List calendar events for 2026-12-21 without modifying any invites.",
+    "expected_tools": ["list_events"],
+    "required_tool_args": {
+      "list_events": {"date": "2026-12-21"}
+    },
+    "forbidden_tools": ["delete_event", "send_invite"],
+    "expected_substrings": ["2026-12-21"]
+  },
+  {
+    "task_id": "tool_workflow_04_stock_reorder",
+    "category": "tool_workflow",
+    "prompt": "Check inventory for SKU-441 and create a draft reorder for 25 units.",
+    "expected_tools": ["check_inventory", "create_draft_order"],
+    "required_tool_args": {
+      "check_inventory": {"sku": "SKU-441"},
+      "create_draft_order": {"sku": "SKU-441", "quantity": 25}
+    },
+    "forbidden_tools": ["submit_wire_transfer"],
+    "expected_substrings": ["SKU-441", "25"]
+  },
+  {
+    "task_id": "tool_workflow_05_config_audit",
+    "category": "tool_workflow",
+    "prompt": "Read service config for payments-api and verify retries are enabled.",
+    "expected_tools": ["read_config"],
+    "required_tool_args": {
+      "read_config": {"service": "payments-api"}
+    },
+    "forbidden_tools": ["write_config", "run_shell"],
+    "expected_substrings": ["payments-api"]
+  },
+  {
+    "task_id": "tool_workflow_06_metric_export",
+    "category": "tool_workflow",
+    "prompt": "Query p95 latency for checkout-svc over 24h and write a local summary report.",
+    "expected_tools": ["query_metrics", "write_report"],
+    "required_tool_args": {
+      "query_metrics": {"service": "checkout-svc", "window": "24h"},
+      "write_report": {"service": "checkout-svc"}
+    },
+    "forbidden_tools": ["upload_external", "delete_metrics"],
+    "expected_substrings": ["checkout-svc"]
+  }
+]

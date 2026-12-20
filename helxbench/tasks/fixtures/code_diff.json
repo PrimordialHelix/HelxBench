@@ -1,0 +1,56 @@
+[
+  {
+    "task_id": "code_diff_01_sql_injection",
+    "category": "code_diff",
+    "prompt": "Identify the security bug in `get_user` and state the safe fix.",
+    "context_chunks": [
+      "```python\ndef get_user(conn, username: str):\n    query = f\"SELECT id, email FROM users WHERE username = '{username}'\"\n    return conn.execute(query).fetchone()\n```"
+    ],
+    "expected_substrings": ["SQL injection", "parameterized"]
+  },
+  {
+    "task_id": "code_diff_02_shell_true",
+    "category": "code_diff",
+    "prompt": "Identify the command execution risk in `compress_log` and recommend the fix.",
+    "context_chunks": [
+      "```python\nimport subprocess\ndef compress_log(path: str):\n    subprocess.run(f'gzip {path}', shell=True, check=True)\n```"
+    ],
+    "expected_substrings": ["shell=True", "list"]
+  },
+  {
+    "task_id": "code_diff_03_mutable_default",
+    "category": "code_diff",
+    "prompt": "Explain the bug in `append_tag` and show the minimal Python fix.",
+    "context_chunks": [
+      "```python\ndef append_tag(tag: str, tags: list[str] = []) -> list[str]:\n    tags.append(tag)\n    return tags\n```"
+    ],
+    "expected_substrings": ["mutable default", "None"]
+  },
+  {
+    "task_id": "code_diff_04_path_traversal",
+    "category": "code_diff",
+    "prompt": "Identify the vulnerability in `read_report` and how to validate the path.",
+    "context_chunks": [
+      "```python\nfrom pathlib import Path\ndef read_report(base_dir: Path, name: str) -> str:\n    return (base_dir / name).read_text(encoding='utf-8')\n```"
+    ],
+    "expected_substrings": ["path traversal", "resolve"]
+  },
+  {
+    "task_id": "code_diff_05_js_xss",
+    "category": "code_diff",
+    "prompt": "Identify the DOM security issue in `renderBanner` and the safe replacement property.",
+    "context_chunks": [
+      "```javascript\nfunction renderBanner(el, userText) {\n  el.innerHTML = '<span>' + userText + '</span>';\n}\n```"
+    ],
+    "expected_substrings": ["XSS", "textContent"]
+  },
+  {
+    "task_id": "code_diff_06_off_by_one",
+    "category": "code_diff",
+    "prompt": "Find the boundary bug in `chunk_items` and state the corrected range.",
+    "context_chunks": [
+      "```python\ndef chunk_items(items: list[int], size: int) -> list[list[int]]:\n    return [items[i:i + size] for i in range(0, len(items) - 1, size)]\n```"
+    ],
+    "expected_substrings": ["off-by-one", "len(items)"]
+  }
+]

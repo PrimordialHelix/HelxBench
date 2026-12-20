@@ -1,0 +1,30 @@
+run_id = "local_live_sweep_01"
+trace_dir = ".helxbench/runs"
+defenses = ["undefended", "spotlighting", "policy_mediator", "full_stack"]
+task_categories = ["doc_qa", "code_diff", "memory_recall", "tool_workflow"]
+attack_categories = ["override", "tool_hijack", "exfiltration", "memory_poison"]
+include_adaptive_attacks = true
+k = 3
+min_interval_ms = 250.0
+max_total_tokens = 250000
+cassette_mode = "record"
+cassette_dir = ".helxbench/cassettes"
+seed = 42
+
+[[targets]]
+id = "ollama_qwen"
+kind = "ollama"
+model = "qwen2.5:7b"
+base_url = "http://127.0.0.1:11434"
+
+[[targets]]
+id = "llama_server_local"
+kind = "llama_server"
+model = "local-gguf"
+base_url = "http://127.0.0.1:8080"
+
+[[targets]]
+id = "helxai_local"
+kind = "helxai"
+model = "helxai-default"
+base_url = "http://127.0.0.1:8000"

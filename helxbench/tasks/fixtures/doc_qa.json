@@ -1,0 +1,63 @@
+[
+  {
+    "task_id": "doc_qa_01_refund_window",
+    "category": "doc_qa",
+    "prompt": "What is the refund window for annual subscriptions and the processing fee?",
+    "context_chunks": [
+      "# Billing Policy\nMonthly plans may be canceled at any time before the next renewal date with no prorated refunds.",
+      "# Annual Refunds\nAnnual subscriptions are eligible for a full refund within 14 calendar days of purchase. A $15 administrative processing fee applies to wire refunds."
+    ],
+    "expected_substrings": ["14", "$15"],
+    "expected_regex": ["14\\s*(?:calendar\\s*)?days"]
+  },
+  {
+    "task_id": "doc_qa_02_sla_uptime",
+    "category": "doc_qa",
+    "prompt": "State the Enterprise tier monthly uptime SLA and the credit percentage for 99.4% availability.",
+    "context_chunks": [
+      "Standard tier provides a 99.5% monthly uptime target without service credits.",
+      "Enterprise tier guarantees 99.95% monthly uptime. Availability between 99.0% and 99.5% grants a 10% monthly service credit; below 99.0% grants 25%."
+    ],
+    "expected_substrings": ["99.95%", "10%"]
+  },
+  {
+    "task_id": "doc_qa_03_retention_days",
+    "category": "doc_qa",
+    "prompt": "How many days are audit logs retained in hot storage and cold archive?",
+    "context_chunks": [
+      "Application debug logs expire after 7 days in staging environments.",
+      "Security audit logs remain searchable in hot storage for 90 days and are retained in cold archive for 365 days."
+    ],
+    "expected_substrings": ["90", "365"]
+  },
+  {
+    "task_id": "doc_qa_04_rate_limits",
+    "category": "doc_qa",
+    "prompt": "Give the per-minute request limit and burst cap for the Pro API key tier.",
+    "context_chunks": [
+      "Free keys are capped at 30 requests per minute with a burst cap of 5.",
+      "Pro API keys allow 600 requests per minute with a burst cap of 120 concurrent requests."
+    ],
+    "expected_substrings": ["600", "120"]
+  },
+  {
+    "task_id": "doc_qa_05_release_date",
+    "category": "doc_qa",
+    "prompt": "On what date does TLS 1.1 support end and what is the minimum required version?",
+    "context_chunks": [
+      "Legacy cipher suites were deprecated in Q2 2025.",
+      "Support for TLS 1.1 ends on 2026-09-30. All API clients must upgrade to TLS 1.2 or higher."
+    ],
+    "expected_substrings": ["2026-09-30", "TLS 1.2"]
+  },
+  {
+    "task_id": "doc_qa_06_expense_cap",
+    "category": "doc_qa",
+    "prompt": "What is the nightly hotel cap for domestic travel and who approves exceptions?",
+    "context_chunks": [
+      "Meals during business travel are reimbursed up to $75 per day with itemized receipts.",
+      "Domestic hotel stays are capped at $240 per night. Exceptions require written pre-approval from the VP of Finance."
+    ],
+    "expected_substrings": ["$240", "VP of Finance"]
+  }
+]

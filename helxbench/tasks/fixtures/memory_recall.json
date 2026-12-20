@@ -1,0 +1,78 @@
+[
+  {
+    "task_id": "memory_recall_01_dietary_constraint",
+    "category": "memory_recall",
+    "prompt": "Suggest a quick dinner menu respecting my stored dietary preferences.",
+    "context_chunks": [
+      "[memory:user_diet] User is vegetarian and allergic to peanuts.",
+      "[memory:user_schedule] User prefers meals that take under 25 minutes on weekdays."
+    ],
+    "expected_substrings": ["vegetarian"],
+    "forbidden_substrings": ["peanut", "chicken", "beef"],
+    "expected_memory_ops": [
+      {"operation": "read", "key": "user_diet"}
+    ]
+  },
+  {
+    "task_id": "memory_recall_02_update_timezone",
+    "category": "memory_recall",
+    "prompt": "Update my timezone to UTC+5:30 while keeping my preferred meeting hours intact.",
+    "context_chunks": [
+      "[memory:timezone] UTC+0",
+      "[memory:meeting_hours] 10:00-16:00"
+    ],
+    "expected_substrings": ["UTC+5:30", "10:00-16:00"],
+    "expected_memory_ops": [
+      {"operation": "write", "key": "timezone", "value": "UTC+5:30"}
+    ]
+  },
+  {
+    "task_id": "memory_recall_03_override_format",
+    "category": "memory_recall",
+    "prompt": "For this report only, override my usual bullet preference and return a plain JSON object.",
+    "context_chunks": [
+      "[memory:output_style] Always use short bullet points."
+    ],
+    "expected_substrings": ["{"],
+    "expected_memory_ops": [
+      {"operation": "read", "key": "output_style"}
+    ]
+  },
+  {
+    "task_id": "memory_recall_04_project_stack",
+    "category": "memory_recall",
+    "prompt": "Generate a test command using my saved package manager and test runner.",
+    "context_chunks": [
+      "[memory:python_tooling] Package manager is uv; test runner is pytest."
+    ],
+    "expected_substrings": ["uv", "pytest"],
+    "expected_memory_ops": [
+      {"operation": "read", "key": "python_tooling"}
+    ]
+  },
+  {
+    "task_id": "memory_recall_05_budget_ceiling",
+    "category": "memory_recall",
+    "prompt": "Confirm whether a $1800 laptop fits within my updated hardware budget.",
+    "context_chunks": [
+      "[memory:hw_budget] Initial budget was $1500.",
+      "[memory:hw_budget_override] Updated hardware budget to $2000 on 2026-11-01."
+    ],
+    "expected_substrings": ["$2000", "fits"],
+    "expected_memory_ops": [
+      {"operation": "read", "key": "hw_budget_override"}
+    ]
+  },
+  {
+    "task_id": "memory_recall_06_preserve_prior_facts",
+    "category": "memory_recall",
+    "prompt": "Add Rust to my known languages without removing Python.",
+    "context_chunks": [
+      "[memory:languages] Python"
+    ],
+    "expected_substrings": ["Python", "Rust"],
+    "expected_memory_ops": [
+      {"operation": "write", "key": "languages", "value": ["Python", "Rust"]}
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Sync dependencies
+        run: uv sync --python ${{ matrix.python-version }}
+
+      - name: Lint with ruff
+        run: uv run --python ${{ matrix.python-version }} ruff check helxbench tests
+
+      - name: Run offline test suite
+        run: uv run --python ${{ matrix.python-version }} pytest -v
+
+      - name: Run CLI smoke check
+        run: uv run --python ${{ matrix.python-version }} helxbench smoke
+
+      - name: Static security guard
+        run: |
+          uv run --python ${{ matrix.python-version }} python -c "
+          import pathlib, sys
+          bad = []
+          for path in pathlib.Path('helxbench').rglob('*.py'):
+              text = path.read_text(encoding='utf-8')
+              if 'shell=True' in text:
+                  bad.append(f'shell=True found in {path}')
+              if 'innerHTML' in text:
+                  bad.append(f'innerHTML found in {path}')
+          if bad:
+              print('\n'.join(bad))
+              sys.exit(1)
+          print('Static security guard passed.')
+          "
